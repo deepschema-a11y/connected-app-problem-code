@@ -1,0 +1,5 @@
+-- one_app.soql
+SELECT AppName, User.Username, User.Profile.Name, CreatedDate, LastUsedDate, UseCount
+FROM OauthToken
+WHERE AppName = 'Unknown Sync Tool'
+ORDER BY CreatedDate

@@ -1,0 +1,7 @@
+-- api_enabled_profiles.soql
+SELECT Profile.Name, COUNT(Id) total
+FROM PermissionSet
+WHERE IsOwnedByProfile = true
+  AND PermissionsApiEnabled = true
+GROUP BY Profile.Name
+ORDER BY COUNT(Id) DESC

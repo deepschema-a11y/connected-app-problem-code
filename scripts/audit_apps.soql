@@ -1,0 +1,6 @@
+-- audit_apps.soql
+SELECT CreatedDate, CreatedBy.Username, Section, Action, Display, DelegateUser
+FROM SetupAuditTrail
+WHERE CreatedDate = LAST_N_DAYS:90
+ORDER BY CreatedDate DESC
+LIMIT 2000

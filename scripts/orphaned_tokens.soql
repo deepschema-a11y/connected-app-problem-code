@@ -1,0 +1,7 @@
+-- orphaned_tokens.soql
+SELECT AppName, User.Username, User.IsActive, LastUsedDate, CreatedDate
+FROM OauthToken
+WHERE User.IsActive = false
+   OR LastUsedDate < LAST_N_DAYS:90
+   OR (LastUsedDate = null AND CreatedDate < LAST_N_DAYS:90)
+ORDER BY AppName

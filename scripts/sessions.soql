@@ -1,0 +1,7 @@
+-- sessions.soql
+SELECT UsersId, SessionType, LoginType, SourceIp, CreatedDate, LastModifiedDate,
+       SessionSecurityLevel
+FROM AuthSession
+WHERE SessionType != 'UI'
+ORDER BY LastModifiedDate DESC
+LIMIT 500

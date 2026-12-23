@@ -1,0 +1,6 @@
+-- guest_fields.soql
+SELECT SobjectType, Field, PermissionsRead, PermissionsEdit
+FROM FieldPermissions
+WHERE ParentId IN (SELECT Id FROM PermissionSet
+                   WHERE Profile.UserLicense.Name = 'Guest User License')
+ORDER BY SobjectType, Field

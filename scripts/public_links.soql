@@ -1,0 +1,5 @@
+-- public_links.soql
+SELECT Name, ContentDocumentId, CreatedDate, ExpiryDate, DistributionPublicUrl
+FROM ContentDistribution
+WHERE IsDeleted = false
+ORDER BY CreatedDate

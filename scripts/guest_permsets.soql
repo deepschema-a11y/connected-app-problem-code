@@ -1,0 +1,4 @@
+-- guest_permsets.soql
+SELECT Assignee.Name, PermissionSet.Label, PermissionSet.IsOwnedByProfile
+FROM PermissionSetAssignment
+WHERE Assignee.UserType = 'Guest'

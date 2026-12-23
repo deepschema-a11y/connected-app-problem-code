@@ -1,0 +1,7 @@
+-- stale_portal_users.soql
+SELECT Username, Profile.Name, LastLoginDate, CreatedDate
+FROM User
+WHERE IsActive = true
+  AND UserType != 'Standard'
+  AND (LastLoginDate = null OR LastLoginDate < LAST_N_DAYS:365)
+ORDER BY LastLoginDate

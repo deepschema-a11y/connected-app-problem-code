@@ -1,0 +1,9 @@
+-- powerful_token_holders.soql
+SELECT Id, Username, Profile.Name
+FROM User
+WHERE IsActive = true
+  AND Id IN (SELECT UserId FROM OauthToken)
+  AND Id IN (
+    SELECT AssigneeId FROM PermissionSetAssignment
+    WHERE PermissionSet.PermissionsModifyAllData = true
+       OR PermissionSet.PermissionsViewAllData = true)

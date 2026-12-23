@@ -1,0 +1,7 @@
+-- old_leads.soql
+SELECT COUNT(Id) total, CALENDAR_YEAR(CreatedDate) yr
+FROM Lead
+WHERE IsConverted = false
+  AND (LastActivityDate = null OR LastActivityDate < LAST_N_YEARS:2)
+GROUP BY CALENDAR_YEAR(CreatedDate)
+ORDER BY CALENDAR_YEAR(CreatedDate)

@@ -1,0 +1,5 @@
+-- tokens.soql
+SELECT AppName, UserId, User.Username, User.Profile.Name, User.IsActive,
+       CreatedDate, LastUsedDate, UseCount
+FROM OauthToken
+ORDER BY AppName

@@ -1,0 +1,7 @@
+-- external_owd.soql
+SELECT QualifiedApiName, InternalSharingModel, ExternalSharingModel
+FROM EntityDefinition
+WHERE ExternalSharingModel != 'Private'
+  AND IsCustomizable = true
+ORDER BY QualifiedApiName
+LIMIT 500

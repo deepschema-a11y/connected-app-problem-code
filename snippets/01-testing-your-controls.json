@@ -1,0 +1,9 @@
+[
+  {"name": "revoked token is refused",
+   "url": "https://${SF_HOST}/services/data/v62.0/limits",
+   "headers": {"Authorization": "Bearer ${OLD_TOKEN}"},
+   "expect": [401, 403]},
+  {"name": "anonymous REST call is refused",
+   "url": "https://${SF_HOST}/services/data/v62.0/sobjects/Contact",
+   "expect": [401, 403]}
+]

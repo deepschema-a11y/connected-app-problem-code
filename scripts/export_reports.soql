@@ -1,0 +1,6 @@
+-- export_reports.soql
+SELECT Assignee.Username, PermissionSet.Label, PermissionSet.IsOwnedByProfile
+FROM PermissionSetAssignment
+WHERE Assignee.IsActive = true
+  AND PermissionSet.PermissionsExportReport = true
+ORDER BY Assignee.Username

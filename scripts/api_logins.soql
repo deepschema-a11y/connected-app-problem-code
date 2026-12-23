@@ -1,0 +1,7 @@
+-- api_logins.soql
+SELECT LoginTime, UserId, Application, LoginType, SourceIp, Status, ApiType
+FROM LoginHistory
+WHERE LoginTime = LAST_N_DAYS:30
+  AND Application != 'Browser'
+ORDER BY LoginTime DESC
+LIMIT 2000

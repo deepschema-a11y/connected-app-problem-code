@@ -1,0 +1,4 @@
+-- guest_users.soql
+SELECT Id, Name, Username, IsActive, Profile.Name
+FROM User
+WHERE UserType = 'Guest'

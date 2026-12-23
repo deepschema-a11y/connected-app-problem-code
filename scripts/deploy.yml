@@ -1,0 +1,36 @@
+# deploy.yml
+# Validates on pull requests and deploys on main. Adjust names to your repository.
+name: salesforce
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' && !github.event.pull_request.head.repo.fork
+    runs-on: ubuntu-latest
+    environment: sandbox
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global @salesforce/cli
+      - run: ./ci/login.sh
+        env:
+          SF_KEY: ${{ secrets.SF_KEY }}
+          SF_USER: ${{ secrets.SF_USER }}
+          SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}
+      - run: sf project deploy validate --source-dir force-app --test-level RunLocalTests
+  deploy:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global @salesforce/cli
+      - run: ./ci/login.sh
+        env:
+          SF_KEY: ${{ secrets.SF_KEY }}
+          SF_USER: ${{ secrets.SF_USER }}
+          SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}
+      - run: sf project deploy start --source-dir force-app --test-level RunLocalTests

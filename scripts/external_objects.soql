@@ -1,0 +1,8 @@
+-- external_objects.soql
+SELECT Parent.Profile.Name, Parent.Profile.UserLicense.Name, SobjectType,
+       PermissionsRead, PermissionsEdit, PermissionsViewAllRecords
+FROM ObjectPermissions
+WHERE Parent.IsOwnedByProfile = true
+  AND Parent.Profile.UserType != 'Standard'
+  AND PermissionsRead = true
+ORDER BY Parent.Profile.Name, SobjectType

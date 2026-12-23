@@ -1,0 +1,5 @@
+-- persistence_users.soql
+SELECT Username, Profile.Name, CreatedDate, CreatedBy.Username, IsActive
+FROM User
+WHERE CreatedDate >= 2026-01-01T00:00:00Z
+ORDER BY CreatedDate DESC

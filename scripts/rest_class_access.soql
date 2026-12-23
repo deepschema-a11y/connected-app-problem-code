@@ -1,0 +1,5 @@
+-- rest_class_access.soql
+SELECT Parent.Label, Parent.IsOwnedByProfile, Parent.Profile.Name, SetupEntityId
+FROM SetupEntityAccess
+WHERE SetupEntityType = 'ApexClass'
+ORDER BY SetupEntityId

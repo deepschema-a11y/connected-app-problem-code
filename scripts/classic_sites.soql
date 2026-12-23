@@ -1,0 +1,2 @@
+-- classic_sites.soql
+SELECT Name, Status, SiteType, GuestUserId, UrlPathPrefix FROM Site

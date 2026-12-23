@@ -1,0 +1,7 @@
+-- who_bypasses.soql
+SELECT Assignee.Username, Assignee.IsActive, PermissionSet.Label,
+       PermissionSet.IsOwnedByProfile, PermissionSet.Profile.Name
+FROM PermissionSetAssignment
+WHERE Assignee.IsActive = true
+  AND (PermissionSet.PermissionsUseAnyApiClient = true)
+ORDER BY Assignee.Username

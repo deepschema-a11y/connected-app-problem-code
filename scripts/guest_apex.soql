@@ -1,0 +1,6 @@
+-- guest_apex.soql
+SELECT Parent.Profile.Name, SetupEntityId
+FROM SetupEntityAccess
+WHERE SetupEntityType = 'ApexClass'
+  AND ParentId IN (SELECT Id FROM PermissionSet
+                   WHERE Profile.UserLicense.Name = 'Guest User License')

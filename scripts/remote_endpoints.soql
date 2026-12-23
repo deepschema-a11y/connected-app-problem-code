@@ -1,0 +1,4 @@
+-- remote_endpoints.soql  (Tooling API)
+SELECT SiteName, EndpointUrl, IsActive, NamespacePrefix
+FROM RemoteProxy
+ORDER BY NamespacePrefix, SiteName
